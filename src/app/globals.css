@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    @apply border-border;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    background: #0f172a;
+  }
+  
+  body {
+    /* Force dark background */
+    background: #0f172a !important;
+    background-image: 
+      linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%),
+      radial-gradient(ellipse at 20% 80%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%) !important;
+    background-attachment: fixed !important;
+    min-height: 100vh;
+    font-family: var(--font-poppins, 'Poppins', sans-serif);
+    color: rgb(248 250 252) !important;
+  }
+
+  #root,
+  #__next {
+    background: transparent !important;
+    min-height: 100vh;
+  }
+
+  *:focus {
+    @apply outline-none;
+  }
+
+  *:focus-visible {
+    @apply ring-2 ring-indigo-500 ring-offset-2 ring-offset-slate-900;
+  }
+}
+
+@layer components {
+  /* Modern typography */
+  .font-heading {
+    font-family: var(--font-heading, 'Playfair Display', serif);
+  }
+
+  /* Clean modern cards */
+  .card {
+    background: rgba(51, 65, 85, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(51, 65, 85, 0.2);
+    border-radius: 12px;
+    box-shadow: 
+      0 4px 6px -1px rgba(0, 0, 0, 0.1),
+      0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .card:hover {
+    background: rgba(51, 65, 85, 0.6);
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 
+      0 10px 15px -3px rgba(0, 0, 0, 0.1),
+      0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  }
+
+  /* Modern buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, rgb(99, 102, 241) 0%, rgb(139, 92, 246) 100%);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(99, 102, 241, 0.2);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, rgb(79, 70, 229) 0%, rgb(124, 58, 237) 100%);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+  }
+
+  .btn-primary:disabled {
+    background: rgb(71, 85, 105);
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+  }
+
+  .btn-secondary {
+    background: rgba(51, 65, 85, 0.8);
+    color: rgb(248, 250, 252);
+    padding: 12px 24px;
+    border: 1px solid rgba(71, 85, 105, 0.5);
+    border-radius: 8px;
+    font-weight: 500;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(71, 85, 105, 0.9);
+    border-color: rgba(99, 102, 241, 0.5);
+  }
+
+  /* Modern text colors */
+  .text-primary {
+    color: rgb(248, 250, 252);
+  }
+
+  .text-secondary {
+    color: rgb(203, 213, 225);
+  }
+
+  .text-muted {
+    color: rgb(148, 163, 184);
+  }
+
+  /* Status indicators */
+  .status-success {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    color: rgb(52, 211, 153);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .status-error {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: rgb(248, 113, 113);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .status-warning {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: rgb(251, 191, 36);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  .status-info {
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    color: rgb(129, 140, 248);
+    border-radius: 8px;
+    padding: 12px;
+  }
+
+  /* Modern progress bar */
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(71, 85, 105, 0.5);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, rgb(99, 102, 241), rgb(139, 92, 246));
+    border-radius: 3px;
+    position: relative;
+  }
+
+  /* Clean file upload zone */
+  .drop-zone {
+    border: 2px dashed rgba(71, 85, 105, 0.5);
+    background: rgba(51, 65, 85, 0.3);
+    border-radius: 12px;
+  }
+
+  .drop-zone:hover {
+    border-color: rgba(99, 102, 241, 0.5);
+    background: rgba(99, 102, 241, 0.05);
+  }
+
+  .drop-zone-active {
+    border-color: rgb(99, 102, 241);
+    background: rgba(99, 102, 241, 0.1);
+    box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.3);
+  }
+
+  /* Modern scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(51, 65, 85, 0.5);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.6);
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(99, 102, 241, 0.8);
+  }
+
+  /* Loading spinner */
+  .spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(71, 85, 105, 0.3);
+    border-top: 2px solid rgb(99, 102, 241);
+    border-radius: 50%;
+  }
+
+  /* Modern color utilities */
+  .text-indigo-400 { color: rgb(129, 140, 248); }
+  .text-purple-400 { color: rgb(196, 181, 253); }
+  .text-emerald-400 { color: rgb(52, 211, 153); }
+  .text-amber-400 { color: rgb(251, 191, 36); }
+  .text-rose-400 { color: rgb(251, 113, 133); }
+
+  .bg-indigo-500 { background-color: rgb(99, 102, 241); }
+  .bg-emerald-500 { background-color: rgb(16, 185, 129); }
+  
+  .border-indigo-500 { border-color: rgb(99, 102, 241); }
+  .border-emerald-500 { border-color: rgb(16, 185, 129); }
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* High contrast support */
+@media (prefers-contrast: high) {
+  .btn-primary {
+    border: 2px solid rgb(129, 140, 248);
+  }
+  
+  .btn-secondary {
+    border: 2px solid rgb(71, 85, 105);
+  }
+
+  .card {
+    border: 2px solid rgba(71, 85, 105, 0.5);
+  }
+}
